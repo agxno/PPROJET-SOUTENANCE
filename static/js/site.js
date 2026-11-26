@@ -256,3 +256,18 @@
     // État initial
     updateNav();
 })();
+document.addEventListener('DOMContentLoaded', () => {
+    const burger = document.getElementById('menuBurger');
+    const menu = document.getElementById('menuContenu');
+    if (burger && menu) {
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('actif');
+            menu.classList.toggle('ouvert');
+            if (menu.classList.contains('ouvert')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        });
+    }
+});

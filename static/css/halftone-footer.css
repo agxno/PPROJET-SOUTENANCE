@@ -1,0 +1,21 @@
+/* ==========================================================
+   Footer halftone — Version simplifiée
+   ========================================================== */
+
+.halftone-footer {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 250px !important;
+  background: transparent !important;
+  overflow: hidden !important;
+  cursor: crosshair;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.halftone-footer canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}

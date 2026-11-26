@@ -7,6 +7,9 @@ app_name = 'accueil'
 
 urlpatterns = [
     path('', views.accueil, name='accueil'),
+    path('intro/', views.intro, name='intro'),
+    path('intro/fin/', views.intro_done, name='intro_done'),
+
     path('a-propos/', views.a_propos, name='a_propos'),
     path('contact/', views.contact, name='contact'),
 

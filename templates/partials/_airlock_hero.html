@@ -1,0 +1,41 @@
+{% load static %}
+<section class="airlock airlock--vacuum" data-airlock data-scrub="3200" data-hold="1100">
+  <video class="airlock__video" data-airlock-video
+         src="{{ video_url }}"
+         poster="{{ poster_url }}"
+         muted playsinline preload="auto" aria-hidden="true"></video>
+
+  <div class="airlock__falloff"></div>
+  <div class="airlock__scrim" data-airlock-scrim></div>
+
+  <div class="airlock__title" data-airlock-title>
+    <h1>{{ title|default:"THE AIRLOCK OPENS" }}</h1>
+  </div>
+
+  {% if tagline %}
+  <div class="airlock__tagline" data-airlock-tagline>
+    <p>{{ tagline }}</p>
+  </div>
+  {% endif %}
+
+  <div class="airlock__hint" data-airlock-hint>
+    <span>{{ scroll_hint|default:"SCROLL" }}</span>
+    <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true">
+      <path d="M7 1 L7 17 M2 12 L7 17 L12 12" stroke="currentColor" stroke-width="1.5"
+            fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <button type="button" class="airlock__skip" data-airlock-skip>{{ skip_label|default:"Skip intro" }}</button>
+
+  <div class="airlock__bar">
+    <div class="airlock__bar-fill" data-airlock-bar></div>
+  </div>
+
+  {% if signature_name %}
+  <span class="airlock__signature">by <a href="{{ signature_url }}" target="_blank" rel="noopener">{{ signature_name }}</a></span>
+  {% endif %}
+</section>
+
+<link rel="stylesheet" href="{% static 'css/airlock.css' %}">
+<script src="{% static 'js/airlock.js' %}" defer></script>

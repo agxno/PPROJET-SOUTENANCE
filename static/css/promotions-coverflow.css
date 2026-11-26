@@ -1,0 +1,191 @@
+/* ==========================================================
+   Page Promotions — Coverflow 3D (pleine largeur / full-bleed)
+   ========================================================== */
+
+/* Sort la section de tout conteneur parent (max-width, padding, etc.) */
+.promos-page {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  background: #0c0a09;
+  padding: 4rem 0 6rem;
+  overflow: hidden;
+}
+
+.promos-page-inner {
+  width: 100%;
+  padding: 0;
+  max-width: none;
+}
+
+.cf-stage {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  height: 520px;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  margin-left: calc(50% - 50vw);
+}
+
+.cf-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 440px;
+  margin-left: -150px;
+  margin-top: -220px;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition:
+    transform 0.65s cubic-bezier(0.25, 0.8, 0.3, 1),
+    opacity 0.5s ease,
+    box-shadow 0.5s ease;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  transform:
+    translateX(var(--cf-x, 0px))
+    translateZ(var(--cf-z, 0px))
+    rotateY(var(--cf-ry, 0deg))
+    scale(var(--cf-s, 1));
+}
+
+.cf-card.is-active {
+  z-index: 10;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.cf-card-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+.cf-card-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cf-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.cf-card:hover .cf-card-media img {
+  transform: scale(1.06);
+}
+
+.cf-card-remise {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #dc2626;
+  color: #fff;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.cf-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 3rem 1.25rem 1.25rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  color: #fff;
+  z-index: 2;
+}
+
+.cf-card-cat {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+  margin: 0 0 0.4rem;
+}
+
+.cf-card-nom {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+  line-height: 1.2;
+}
+
+.cf-card-prix {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.cf-card-prix-promo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.cf-card-prix-barre {
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.cf-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  width: 100%;
+}
+
+.cf-nav button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.cf-nav button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.08);
+}
+
+.cf-nav button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Anti-scroll horizontal parasite */
+body.page-boutique.page-promotions {
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .cf-stage {
+    height: 420px;
+  }
+  .cf-card {
+    width: 220px;
+    height: 340px;
+    margin-left: -110px;
+    margin-top: -170px;
+  }
+}
