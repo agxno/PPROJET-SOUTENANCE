@@ -1,0 +1,87 @@
+{% load static %}
+<!-- GUIDE : COMMENT UTILISER L'ASSISTANT -->
+<link rel="stylesheet" href="{% static 'css/guide-assistant.css' %}">
+
+<section class="guide" id="assistant-guide" data-guide aria-labelledby="guide-titre">
+    <div class="guide-sticky" data-guide-cadre>
+
+        <header class="guide-tete">
+            <div>
+                <h2 class="section-title" id="guide-titre">
+                    <span>L'assistant</span>
+                    <span class="section-title-serif">Parlez, il s'occupe du reste.</span>
+                </h2>
+                <p class="guide-intro">
+                    Cherchez un bijou, ouvrez une page ou suivez votre commande à la voix.
+                    Voici comment l'utiliser, en cinq étapes.
+                </p>
+            </div>
+            <button type="button" class="bouton guide-essayer" data-guide-ouvrir hidden>
+                Essayer l'assistant
+            </button>
+        </header>
+
+        <ol class="guide-piste" data-guide-piste>
+
+            <li class="guide-carte">
+                <div class="guide-visuel">
+                    <span class="guide-micro" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </span>
+                </div>
+                <span class="guide-numero">01</span>
+                <h3>Ouvrir</h3>
+                <p>Cliquez sur le bouton micro, en bas à droite de n'importe quelle page du site.</p>
+            </li>
+
+            <li class="guide-carte">
+                <div class="guide-visuel">
+                    <span class="guide-pilule">J'ai compris, continuer</span>
+                </div>
+                <span class="guide-numero">02</span>
+                <h3>Accepter</h3>
+                <p>La première fois, un message explique ce qui est envoyé aux services de voix. Validez-le pour continuer.</p>
+            </li>
+
+            <li class="guide-carte">
+                <div class="guide-visuel">
+                    <span class="guide-champ">Ou écrivez ici…<i aria-hidden="true">&rarr;</i></span>
+                </div>
+                <span class="guide-numero">03</span>
+                <h3>Parler ou écrire</h3>
+                <p>Parlez quand le bouton devient rouge, ou tapez votre message dans le champ de texte.</p>
+            </li>
+
+            <li class="guide-carte">
+                <div class="guide-visuel guide-visuel--bulles">
+                    <span class="guide-bulle">Montre-moi les bagues</span>
+                    <span class="guide-bulle">Quelles sont les promotions ?</span>
+                    <span class="guide-bulle">Où en est ma commande ?</span>
+                </div>
+                <span class="guide-numero">04</span>
+                <h3>Demander</h3>
+                <p>L'assistant cherche un bijou, ouvre une page du site, ajoute un article au panier ou suit une commande.</p>
+            </li>
+
+            <li class="guide-carte">
+                <div class="guide-visuel guide-visuel--notes">
+                    <span class="guide-bulle">Connexion requise pour le panier et les commandes</span>
+                    <span class="guide-bulle">Ne dictez jamais de données bancaires</span>
+                </div>
+                <span class="guide-numero">05</span>
+                <h3>À savoir</h3>
+                <p>La voix demande un navigateur compatible, comme Chrome ou Edge. Sinon, écrivez votre demande.</p>
+            </li>
+
+        </ol>
+
+        <div class="guide-progres" aria-hidden="true"><span data-guide-barre></span></div>
+    </div>
+</section>
+
+<script src="{% static 'js/guide-assistant.js' %}" defer></script>

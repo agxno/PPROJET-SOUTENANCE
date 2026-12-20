@@ -38,11 +38,11 @@
         <header class="pieces-head">
             <h2 class="section-title">
                 <span>Collections</span>
-                <span class="section-title-serif">Quatre univers, une maison.</span>
+                <span class="section-title-serif">Quatre familles de bijoux.</span>
             </h2>
             <p class="pieces-intro">
-                Bagues, colliers, bracelets et boucles d'oreilles : chaque pièce
-                est choisie pour sa finition et sa provenance.
+                Bagues, colliers, bracelets et boucles d'oreilles.
+                Choisissez une catégorie pour voir les modèles disponibles.
             </p>
         </header>
 
@@ -84,13 +84,13 @@
         <div class="nouveautes-inner">
             <header class="nouveautes-head">
                 <h2 class="section-title">
-                    <span>Nouvelles pièces</span>
-                    <span class="section-title-serif">Arrivées à l'atelier.</span>
+                    <span>Nouveautés</span>
+                    <span class="section-title-serif">Les derniers modèles ajoutés.</span>
                 </h2>
                 <div>
                     <p class="nouveautes-intro">
-                        Les dernières créations disponibles en boutique.
-                        Chaque pièce est unique ou produite en petite série.
+                        Les pièces ajoutées récemment à la boutique, avec leurs photos
+                        et leur prix en FCFA.
                     </p>
                     <a href="{% url 'produits:nouveautes' %}" class="nouveautes-link">
                         Voir toutes les nouveautés →
@@ -112,12 +112,12 @@
         <div class="scroll-stack__grid"></div>
         <div class="gold-intro">
             <h2 class="section-title">
-                <span>Nos engagements</span>
-                <span class="section-title-serif">Ce que nous garantissons.</span>
+                <span>Commander</span>
+                <span class="section-title-serif">Comment ça se passe.</span>
             </h2>
             <p class="gold-lead">
-                Chaque commande est suivie, chaque pièce est vérifiée avant l'envoi.
-                Voici ce à quoi vous vous engagez en commandant chez nous.
+                Vous choisissez un modèle, vous payez en ligne, puis nous livrons
+                à l'adresse que vous avez indiquée.
             </p>
         </div>
         <ul class="gold-list">
@@ -131,8 +131,8 @@
                     </svg>
                 </div>
                 <div class="gold-pill">
-                    <h3>Livraison suivie</h3>
-                    <p>Chaque commande est expédiée avec un numéro de suivi. Livraison à domicile ou en point relais.</p>
+                    <h3>Suivi de commande</h3>
+                    <p>Le statut de votre commande est visible dans votre compte, de la préparation jusqu'à la livraison.</p>
                 </div>
             </li>
             <li class="gold-row">
@@ -143,8 +143,8 @@
                     </svg>
                 </div>
                 <div class="gold-pill">
-                    <h3>Paiement sécurisé</h3>
-                    <p>Carte bancaire ou mobile money. Transactions chiffrées, aucune donnée conservée.</p>
+                    <h3>Paiement en ligne</h3>
+                    <p>Carte bancaire ou mobile money, sur la page de paiement de CinetPay.</p>
                 </div>
             </li>
             <li class="gold-row">
@@ -154,14 +154,18 @@
                     </svg>
                 </div>
                 <div class="gold-pill">
-                    <h3>Service après-vente</h3>
-                    <p>Une équipe joignable par téléphone et par e-mail, du lundi au samedi.</p>
+                    <h3>Une question ?</h3>
+                    <p>Écrivez-nous ou appelez, du lundi au samedi, de 9h à 18h.</p>
                 </div>
             </li>
         </ul>
     </section>
 
 </div>
+
+
+<!-- GUIDE DE L'ASSISTANT -->
+{% include 'accueil/_guide_assistant.html' %}
 
 
 <!-- TÉMOIGNAGES -->
@@ -174,13 +178,13 @@
         <div class="story-card">
             <div class="story-text">
                 <h2 class="section-title">
-                    <span>Notre maison</span>
-                    <span class="section-title-serif">Un savoir-faire, une exigence.</span>
+                    <span>Maison Lumière</span>
+                    <span class="section-title-serif">Une boutique de bijoux à Abidjan.</span>
                 </h2>
                 <p>
-                    Maison Lumière sélectionne et façonne des bijoux destinés à durer.
-                    Chaque pierre est choisie pour sa qualité, chaque monture pour sa solidité.
-                    Nous ne vendons pas de tendances : nous vendons des pièces.
+                    Maison Lumière propose des bagues, des colliers, des bracelets et des boucles
+                    d'oreilles, avec des prix en FCFA et une livraison à domicile.
+                    Chaque modèle est présenté avec ses photos avant l'achat.
                 </p>
                 <a href="{% url 'accueil:a_propos' %}" class="btn-luxe" style="margin-top: 24px;">
                     En savoir plus <span aria-hidden="true">→</span>
@@ -195,21 +199,19 @@
 <section class="contact" id="contact-accueil">
     <div class="contact-inner">
         <div class="contact-info">
-            <p class="contact-etiquette">
-                <span></span>Service client
-            </p>
+            
             <h2 class="contact-titre">
-                Une question ?
-                <em>Nous vous répondons.</em>
+                Une question sur une commande ?
+                <em>Écrivez-nous.</em>
             </h2>
             <p class="contact-lead">
-                Notre équipe est disponible du lundi au samedi, de 9h à 18h.
-                Nous répondons aux e-mails sous 24 heures ouvrées.
+                Nous sommes joignables du lundi au samedi, de 9h à 18h.
+                Réponse par e-mail sous 24 heures ouvrées.
             </p>
             <ul class="contact-facts">
                 <li>
                     <strong>Téléphone</strong>
-                    <a href="tel:+33100000000">07 17 96 62 92</a>
+                    <a href="tel:+2250717966292">07 17 96 62 92</a>
                 </li>
                 <li>
                     <strong>E-mail</strong>
@@ -229,7 +231,7 @@
 
         <div class="contact-visuel">
             <div class="contact-image">
-                <img src="{% static 'img/fallback2.jpeg' %}" alt="Atelier Maison Lumière">
+                <img src="{% static 'img/fallback2.jpeg' %}" alt="Bijoux Maison Lumière">
             </div>
             <span class="contact-decor contact-decor--1" aria-hidden="true"></span>
             <span class="contact-decor contact-decor--2" aria-hidden="true"></span>

@@ -42,10 +42,7 @@
   background: #020617;
   color: #fff;
 }
-.scroll-stack__panel--light {
-  background: #d1d5db;
-  color: #000;
-}
+
 
 /* Accessibilité : pas de sticky si reduced-motion */
 @media (prefers-reduced-motion: reduce) {

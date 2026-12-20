@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Guide de l'assistant : défilement horizontal piloté par le scroll vertical
+   Mode par défaut (sans JS, mouvement réduit) : piste scrollable à la main.
+   Mode épinglé (.guide--pin, ajouté par guide-assistant.js) : le cadre reste
+   fixe pendant que les cartes défilent latéralement.
+   ========================================================================== */
+
+.guide {
+    position: relative;
+    background: var(--noir-profond);
+    color: var(--blanc);
+}
+
+.guide-sticky {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 5vh, 48px);
+    padding: clamp(64px, 10vh, 110px) 0 clamp(48px, 8vh, 80px);
+}
+
+/* ---------- En-tête ---------- */
+.guide-tete {
+    width: min(100% - 40px, 1440px);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 32px;
+}
+.guide-tete .section-title { color: var(--blanc); }
+.guide-tete .section-title-serif { color: var(--or-champagne); }
+.guide-intro {
+    max-width: 48ch;
+    margin-top: 14px;
+    color: var(--texte-doux);
+    line-height: 1.6;
+}
+
+/* ---------- Piste et cartes ---------- */
+.guide-piste {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 4px max(20px, calc((100vw - 1440px) / 2)) 12px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 161, 91, .5) transparent;
+}
+
+.guide-carte {
+    position: relative;
+    flex: 0 0 clamp(270px, 30vw, 380px);
+    min-height: clamp(300px, 46vh, 420px);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    scroll-snap-align: start;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-top-color: rgba(198, 161, 91, .45);
+    border-radius: 16px;
+}
+.guide-numero {
+    margin-top: auto;
+    font-family: var(--serif);
+    font-size: 1rem;
+    letter-spacing: .12em;
+    color: var(--or-champagne);
+}
+.guide-carte h3 {
+    margin: 6px 0 8px;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--blanc);
+}
+.guide-carte p {
+    margin: 0;
+    font-size: .95rem;
+    line-height: 1.55;
+    color: var(--texte-doux);
+}
+
+/* ---------- Mini-visuels construits en CSS ---------- */
+.guide-visuel {
+    flex: 1;
+    min-height: 120px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.guide-visuel--bulles,
+.guide-visuel--notes {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+}
+
+.guide-micro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--blanc);
+    color: var(--noir-profond);
+    box-shadow: 0 0 0 10px rgba(198, 161, 91, .12), 0 0 0 22px rgba(198, 161, 91, .06);
+}
+.guide-micro svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.guide-pilule {
+    padding: 10px 18px;
+    font-size: .85rem;
+    color: var(--noir-profond);
+    background: var(--or-champagne);
+    border-radius: 999px;
+}
+
+.guide-champ {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 10px 10px 16px;
+    font-size: .88rem;
+    color: rgba(245, 240, 232, .5);
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+}
+.guide-champ i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-style: normal;
+    color: var(--noir-profond);
+    background: var(--or-champagne);
+    border-radius: 50%;
+}
+
+.guide-bulle {
+    max-width: 100%;
+    padding: 8px 14px;
+    font-size: .85rem;
+    line-height: 1.35;
+    background: rgba(245, 240, 232, .07);
+    border: 1px solid var(--bordure);
+    border-radius: 14px 14px 14px 4px;
+}
+
+/* ---------- Barre de progression (mode épinglé seulement) ---------- */
+.guide-progres { display: none; }
+
+/* ---------- Mode épinglé ---------- */
+.guide--pin .guide-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    justify-content: center;
+    padding-block: 0;
+    overflow: hidden;
+}
+.guide--pin .guide-piste {
+    width: max-content;
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
+}
+.guide--pin .guide-progres {
+    display: block;
+    width: min(100% - 40px, 1440px);
+    height: 2px;
+    margin-inline: auto;
+    background: var(--bordure);
+}
+.guide--pin .guide-progres span {
+    display: block;
+    height: 100%;
+    background: var(--or-champagne);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+@media (max-width: 640px) {
+    .guide-carte { flex-basis: 78vw; padding: 20px; }
+}
+
+/* Le style .bouton force l'affichage : on garantit que [hidden] gagne */
+.guide-essayer[hidden] { display: none; }
